@@ -18,28 +18,223 @@
       box-sizing: border-box;
     }
 
+    html {
+      background-color: #FFFFFF;
+    }
+
     body {
       width: 100%;
       min-height: 100vh;
       background-color: #FFFFFF;
-
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
       font-family: "Nanum Myeongjo", serif;
       font-weight: 400;
     }
 
-    .test {
-      color: #f08460;
-      font-size: 32px;
-      font-weight: 400;
+    /* 고정 배경 */
+
+    #nest-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
     }
+
+    /* 추후 아웃트로 텍스트가 들어갈 영역 */
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+    }
+
   </style>
 </head>
 
 <body>
-  <div class="test">TEST_Nest on our Head</div>
+
+  <!-- 둥지 배경 -->
+
+  <canvas id="nest-background"></canvas>
+
+  <!-- 아웃트로 텍스트 영역 -->
+
+  <main class="content">
+    <!-- 추후 아웃트로 원고 삽입 -->
+  </main>
+
+
+  <script>
+
+    const canvas = document.getElementById("nest-background");
+    const ctx = canvas.getContext("2d");
+
+    const DOT_COLOR = "#F08460";
+    const DOT_RADIUS = 3.5;
+
+    /* 무작위 숫자 생성 */
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    /* 둥지 생성 */
+
+    function createNest() {
+
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      const centerX = width / 2;
+      const centerY = height / 2;
+
+      /* 둥지 크기 무작위 설정 */
+
+      const sizeVariation = random(0.65, 1.0);
+
+      const radiusX = Math.min(width * 0.42, height * 0.48) * sizeVariation;
+      const radiusY = Math.min(height * 0.38, width * 0.42) * sizeVariation;
+
+      /* 직선 개수: 최소 15개 */
+
+      const lineCount = Math.floor(random(18, 34));
+
+      /* 점으로 이루어진 직선 생성 */
+
+      function drawDottedLine(x1, y1, x2, y2) {
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        const length = Math.sqrt(dx * dx + dy * dy);
+
+        /* 점 사이 간격 */
+
+        const spacing = random(11, 15);
+
+        const dotCount = Math.max(2, Math.floor(length / spacing));
+
+        for (let i = 0; i <= dotCount; i++) {
+
+          const t = i / dotCount;
+
+          const x = x1 + dx * t;
+          const y = y1 + dy * t;
+
+          ctx.beginPath();
+          ctx.arc(x, y, DOT_RADIUS, 0, Math.PI * 2);
+          ctx.fillStyle = DOT_COLOR;
+          ctx.fill();
+
+        }
+
+      }
+
+      /* 둥지의 직선 생성 */
+
+      for (let i = 0; i < lineCount; i++) {
+
+        let angle;
+        let positionX;
+        let positionY;
+        let lineAngle;
+        let lineLength;
+
+        if (i < lineCount * 0.72) {
+
+          /* 바깥쪽을 둘러싸는 직선 */
+
+          angle = random(0, Math.PI * 2);
+
+          const radius = random(0.48, 0.95);
+
+          positionX = centerX + Math.cos(angle) * radiusX * radius;
+          positionY = centerY + Math.sin(angle) * radiusY * radius;
+
+          /* 타원형 둥지의 접선 방향 */
+
+          lineAngle = Math.atan2(
+            radiusY * Math.cos(angle),
+            -radiusX * Math.sin(angle)
+          );
+
+          /* 방향에 불규칙성 추가 */
+
+          lineAngle += random(-0.55, 0.55);
+
+          lineLength = random(0.22, 0.62) * radiusX;
+
+        } else {
+
+          /* 중앙을 통과하며 서로 교차하는 직선 */
+
+          angle = random(0, Math.PI * 2);
+
+          const radius = random(0.05, 0.58);
+
+          positionX = centerX + Math.cos(angle) * radiusX * radius;
+          positionY = centerY + Math.sin(angle) * radiusY * radius;
+
+          lineAngle = random(0, Math.PI * 2);
+
+          lineLength = random(0.25, 0.75) * radiusX;
+
+        }
+
+        /* 직선의 양 끝 좌표 */
+
+        const halfLength = lineLength / 2;
+
+        const x1 = positionX - Math.cos(lineAngle) * halfLength;
+        const y1 = positionY - Math.sin(lineAngle) * halfLength;
+
+        const x2 = positionX + Math.cos(lineAngle) * halfLength;
+        const y2 = positionY + Math.sin(lineAngle) * halfLength;
+
+        drawDottedLine(x1, y1, x2, y2);
+
+      }
+
+    }
+
+    /* 캔버스 크기 설정 */
+
+    function resizeCanvas() {
+
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+      );
+
+      createNest();
+
+    }
+
+    /* 최초 실행 */
+
+    resizeCanvas();
+
+    /* 화면 크기 변경 시 다시 생성 */
+
+    window.addEventListener("resize", resizeCanvas);
+
+  </script>
+
 </body>
 </html>
