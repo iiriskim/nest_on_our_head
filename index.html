@@ -170,12 +170,21 @@
         창 크기가 바뀌어도 둥지의 형태와 크기는 유지
       */
 
-      lines.push({
-        x1: x1 - centerX,
-        y1: y1 - centerY,
-        x2: x2 - centerX,
-        y2: y2 - centerY
-      });
+      const spacingList = [];
+let distance = random(0, 8);
+
+while (distance < lineLength) {
+  spacingList.push(distance / lineLength);
+  distance += random(8, 24);
+}
+
+lines.push({
+  x1: x1 - centerX,
+  y1: y1 - centerY,
+  x2: x2 - centerX,
+  y2: y2 - centerY,
+  points: spacingList
+});
 
     }
 
@@ -262,12 +271,27 @@ while (distance < length) {
 
   drawNest();
 
-  /*
-    화면 크기가 바뀌면 기존 둥지를 다시 그리기만 함.
-    새로운 랜덤값은 생성하지 않음.
-  */
+  /* 최초 생성된 불규칙한 점 위치 사용 */
 
-  window.addEventListener("resize", drawNest);
+line.points.forEach((t) => {
+
+  const x = x1 + dx * t;
+  const y = y1 + dy * t;
+
+  ctx.beginPath();
+
+  ctx.arc(
+    x,
+    y,
+    DOT_RADIUS,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fillStyle = DOT_COLOR;
+  ctx.fill();
+
+});
 
 </script>
 
