@@ -68,173 +68,211 @@
   </main>
 
 
-  <script>
+  
+<script>
+  const canvas = document.getElementById("nest-background");
+  const ctx = canvas.getContext("2d");
 
-    const canvas = document.getElementById("nest-background");
-    const ctx = canvas.getContext("2d");
+  const DOT_COLOR = "#F08460";
+  const DOT_RADIUS = 3.5;
 
-    const DOT_COLOR = "#F08460";
-    const DOT_RADIUS = 3.5;
+  /* 무작위 숫자 생성 */
 
-    /* 무작위 숫자 생성 */
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
 
-    function random(min, max) {
-      return Math.random() * (max - min) + min;
-    }
+  /*
+    둥지의 무작위 형태를 최초 한 번만 생성
+    화면 크기가 바뀌어도 이 좌표는 유지
+  */
 
-    /* 둥지 생성 */
+  function createNestGeometry() {
 
-    function createNest() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
 
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+    const centerX = width / 2;
+    const centerY = height / 2;
 
-      const centerX = width / 2;
-      const centerY = height / 2;
+    /* 둥지 크기 */
 
-      /* 둥지 크기 무작위 설정 */
+    const sizeVariation = random(0.65, 1.0);
 
-      const sizeVariation = random(0.65, 1.0);
+    const radiusX = Math.min(width * 0.42, height * 0.48) * sizeVariation;
+    const radiusY = Math.min(height * 0.38, width * 0.42) * sizeVariation;
 
-      const radiusX = Math.min(width * 0.42, height * 0.48) * sizeVariation;
-      const radiusY = Math.min(height * 0.38, width * 0.42) * sizeVariation;
+    /* 직선 개수 */
 
-      /* 직선 개수: 최소 15개 */
+    const lineCount = Math.floor(random(18, 34));
 
-      const lineCount = Math.floor(random(18, 34));
+    const lines = [];
 
-      /* 점으로 이루어진 직선 생성 */
+    for (let i = 0; i < lineCount; i++) {
 
-      function drawDottedLine(x1, y1, x2, y2) {
+      let angle;
+      let positionX;
+      let positionY;
+      let lineAngle;
+      let lineLength;
 
-        const dx = x2 - x1;
-        const dy = y2 - y1;
+      if (i < lineCount * 0.72) {
 
-        const length = Math.sqrt(dx * dx + dy * dy);
+        /* 바깥쪽을 둘러싸는 직선 */
 
-        /* 점 사이 간격 */
+        angle = random(0, Math.PI * 2);
 
-        const spacing = random(11, 15);
+        const radius = random(0.48, 0.95);
 
-        const dotCount = Math.max(2, Math.floor(length / spacing));
+        positionX = centerX + Math.cos(angle) * radiusX * radius;
+        positionY = centerY + Math.sin(angle) * radiusY * radius;
 
-        for (let i = 0; i <= dotCount; i++) {
+        lineAngle = Math.atan2(
+          radiusY * Math.cos(angle),
+          -radiusX * Math.sin(angle)
+        );
 
-          const t = i / dotCount;
+        lineAngle += random(-0.55, 0.55);
 
-          const x = x1 + dx * t;
-          const y = y1 + dy * t;
+        /* 기존보다 3~5배 길게 */
 
-          ctx.beginPath();
-          ctx.arc(x, y, DOT_RADIUS, 0, Math.PI * 2);
-          ctx.fillStyle = DOT_COLOR;
-          ctx.fill();
+        lineLength = random(0.22, 0.62) * radiusX * random(3, 5);
 
-        }
+      } else {
 
-      }
+        /* 중앙을 통과하는 직선 */
 
-      /* 둥지의 직선 생성 */
+        angle = random(0, Math.PI * 2);
 
-      for (let i = 0; i < lineCount; i++) {
+        const radius = random(0.05, 0.58);
 
-        let angle;
-        let positionX;
-        let positionY;
-        let lineAngle;
-        let lineLength;
+        positionX = centerX + Math.cos(angle) * radiusX * radius;
+        positionY = centerY + Math.sin(angle) * radiusY * radius;
 
-        if (i < lineCount * 0.72) {
+        lineAngle = random(0, Math.PI * 2);
 
-          /* 바깥쪽을 둘러싸는 직선 */
+        /* 중앙 직선도 기존보다 3~5배 길게 */
 
-          angle = random(0, Math.PI * 2);
-
-          const radius = random(0.48, 0.95);
-
-          positionX = centerX + Math.cos(angle) * radiusX * radius;
-          positionY = centerY + Math.sin(angle) * radiusY * radius;
-
-          /* 타원형 둥지의 접선 방향 */
-
-          lineAngle = Math.atan2(
-            radiusY * Math.cos(angle),
-            -radiusX * Math.sin(angle)
-          );
-
-          /* 방향에 불규칙성 추가 */
-
-          lineAngle += random(-0.55, 0.55);
-
-          lineLength = random(0.22, 0.62) * radiusX;
-
-        } else {
-
-          /* 중앙을 통과하며 서로 교차하는 직선 */
-
-          angle = random(0, Math.PI * 2);
-
-          const radius = random(0.05, 0.58);
-
-          positionX = centerX + Math.cos(angle) * radiusX * radius;
-          positionY = centerY + Math.sin(angle) * radiusY * radius;
-
-          lineAngle = random(0, Math.PI * 2);
-
-          lineLength = random(0.25, 0.75) * radiusX;
-
-        }
-
-        /* 직선의 양 끝 좌표 */
-
-        const halfLength = lineLength / 2;
-
-        const x1 = positionX - Math.cos(lineAngle) * halfLength;
-        const y1 = positionY - Math.sin(lineAngle) * halfLength;
-
-        const x2 = positionX + Math.cos(lineAngle) * halfLength;
-        const y2 = positionY + Math.sin(lineAngle) * halfLength;
-
-        drawDottedLine(x1, y1, x2, y2);
+        lineLength = random(0.25, 0.75) * radiusX * random(3, 5);
 
       }
 
+      const halfLength = lineLength / 2;
+
+      const x1 = positionX - Math.cos(lineAngle) * halfLength;
+      const y1 = positionY - Math.sin(lineAngle) * halfLength;
+
+      const x2 = positionX + Math.cos(lineAngle) * halfLength;
+      const y2 = positionY + Math.sin(lineAngle) * halfLength;
+
+      /* 점 사이 간격도 직선마다 무작위 설정 */
+
+      const spacing = random(9, 22);
+
+      /*
+        화면 중심을 기준으로 좌표 저장
+        창 크기가 바뀌어도 둥지의 형태와 크기는 유지
+      */
+
+      lines.push({
+        x1: x1 - centerX,
+        y1: y1 - centerY,
+        x2: x2 - centerX,
+        y2: y2 - centerY,
+        spacing: spacing
+      });
+
     }
 
-    /* 캔버스 크기 설정 */
+    return lines;
 
-    function resizeCanvas() {
+  }
 
-      const dpr = window.devicePixelRatio || 1;
+  /* 최초 한 번만 무작위 둥지 생성 */
 
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
+  const nestLines = createNestGeometry();
 
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
+  /* 저장된 좌표를 캔버스에 그리는 함수 */
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function drawNest() {
 
-      ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.clearRect(0, 0, width, height);
+
+    /* 기존에 생성한 모든 직선을 다시 그리기 */
+
+    nestLines.forEach((line) => {
+
+      const x1 = centerX + line.x1;
+      const y1 = centerY + line.y1;
+
+      const x2 = centerX + line.x2;
+      const y2 = centerY + line.y2;
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+
+      const length = Math.sqrt(dx * dx + dy * dy);
+
+      const dotCount = Math.max(
+        2,
+        Math.floor(length / line.spacing)
       );
 
-      createNest();
+      for (let i = 0; i <= dotCount; i++) {
 
-    }
+        const t = i / dotCount;
 
-    /* 최초 실행 */
+        const x = x1 + dx * t;
+        const y = y1 + dy * t;
 
-    resizeCanvas();
+        ctx.beginPath();
 
-    /* 화면 크기 변경 시 다시 생성 */
+        ctx.arc(
+          x,
+          y,
+          DOT_RADIUS,
+          0,
+          Math.PI * 2
+        );
 
-    window.addEventListener("resize", resizeCanvas);
+        ctx.fillStyle = DOT_COLOR;
+        ctx.fill();
 
-  </script>
+      }
+
+    });
+
+  }
+
+  /* 최초 실행 */
+
+  drawNest();
+
+  /*
+    화면 크기가 바뀌면 기존 둥지를 다시 그리기만 함.
+    새로운 랜덤값은 생성하지 않음.
+  */
+
+  window.addEventListener("resize", drawNest);
+
+</script>
+
 
 </body>
 </html>
