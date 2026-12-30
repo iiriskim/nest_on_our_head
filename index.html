@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -42,13 +43,35 @@
       pointer-events: none;
     }
 
-    /* 추후 아웃트로 텍스트가 들어갈 영역 */
+    /* 아웃트로 텍스트 영역 */
 
     .content {
       position: relative;
       z-index: 1;
       width: 100%;
       min-height: 100vh;
+    }
+
+    /* 화면 중앙 임시 텍스트 */
+
+    .intro-placeholder {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.6;
+
+      color: #FFFFFF;
+      background-color: #F08460;
+
+      padding: 3px;
+      white-space: nowrap;
+
+      z-index: 2;
     }
 
   </style>
@@ -63,11 +86,14 @@
   <!-- 아웃트로 텍스트 영역 -->
 
   <main class="content">
-    <!-- 추후 아웃트로 원고 삽입 -->
+
+    <div class="intro-placeholder">
+      아웃트로 원고가 업로드될 예정입니다
+    </div>
+
   </main>
 
 
-  
 <script>
   const canvas = document.getElementById("nest-background");
   const ctx = canvas.getContext("2d");
@@ -225,33 +251,33 @@
 
       /* 직선 위에 불규칙한 간격으로 점 배치 */
 
-let distance = random(0, 8);
+      let distance = random(0, 8);
 
-while (distance < length) {
+      while (distance < length) {
 
-  const t = distance / length;
+        const t = distance / length;
 
-  const x = x1 + dx * t;
-  const y = y1 + dy * t;
+        const x = x1 + dx * t;
+        const y = y1 + dy * t;
 
-  ctx.beginPath();
+        ctx.beginPath();
 
-  ctx.arc(
-    x,
-    y,
-    DOT_RADIUS,
-    0,
-    Math.PI * 2
-  );
+        ctx.arc(
+          x,
+          y,
+          DOT_RADIUS,
+          0,
+          Math.PI * 2
+        );
 
-  ctx.fillStyle = DOT_COLOR;
-  ctx.fill();
+        ctx.fillStyle = DOT_COLOR;
+        ctx.fill();
 
-  /* 다음 점까지의 간격을 매번 새롭게 결정 */
+        /* 다음 점까지의 간격을 매번 새롭게 결정 */
 
-  distance += random(8, 24);
+        distance += random(8, 24);
 
-}
+      }
 
     });
 
@@ -263,13 +289,12 @@ while (distance < length) {
 
   /*
     화면 크기가 바뀌면 기존 둥지를 다시 그리기만 함.
-    새로운 랜덤값은 생성하지 않음.
+    새로운 직선 좌표는 생성하지 않음.
   */
 
   window.addEventListener("resize", drawNest);
 
 </script>
-
 
 </body>
 </html>
