@@ -57,12 +57,9 @@
 
     .text-box {
       position: absolute;
-
       width: 30vw;
       max-width: 460px;
-
       height: 70vh;
-
       padding: 48px 28px;
 
       background-color: #F08460;
@@ -82,16 +79,26 @@
 
     /* 스크롤바 */
 
-    .text-box::-webkit-scrollbar {
+    .text-box::-webkit-scrollbar,
+    .author-box::-webkit-scrollbar,
+    .author-box-list::-webkit-scrollbar {
       width: 2px;
     }
 
-    .text-box::-webkit-scrollbar-track {
+    .text-box::-webkit-scrollbar-track,
+    .author-box::-webkit-scrollbar-track,
+    .author-box-list::-webkit-scrollbar-track {
       background: transparent;
     }
 
     .text-box::-webkit-scrollbar-thumb {
       background-color: rgba(255,255,255,0.65);
+      border-radius: 10px;
+    }
+
+    .author-box::-webkit-scrollbar-thumb,
+    .author-box-list::-webkit-scrollbar-thumb {
+      background-color: rgba(240,132,96,0.65);
       border-radius: 10px;
     }
 
@@ -132,14 +139,54 @@
       transform: translateX(-50%);
     }
 
-    /* Text (3) : 오른쪽 상단 */
+    /* 작가 소개 영역 : 오른쪽 */
 
-    #text-3 {
+    .author-box-list {
+      position: absolute;
       top: 2vh;
       left: 81%;
       transform: translateX(-50%);
+
+      width: 30vw;
+      max-width: 460px;
+      height: 96vh;
+
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      scrollbar-width: thin;
+      scrollbar-color: rgba(240,132,96,0.65) transparent;
     }
 
+    /* 작가 소개 박스 */
+
+    .author-box {
+      flex: 0 0 15vw;
+      width: 100%;
+      height: 15vw;
+      min-height: 15vw;
+
+      padding: 24px 28px;
+
+      background-color: #FFFFFF;
+      border: 1px solid #F08460;
+      color: #696A6B;
+
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.7;
+
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      scrollbar-width: thin;
+      scrollbar-color: rgba(240,132,96,0.65) transparent;
+    }
 
     /* =================================
        모바일 레이아웃
@@ -155,7 +202,6 @@
         height: auto;
         min-height: 100vh;
         overflow: visible;
-
         padding: 40px 0;
       }
 
@@ -170,7 +216,6 @@
         min-height: 60vh;
 
         padding: 32px 24px;
-
         margin: 20px auto;
 
         font-size: 14px;
@@ -197,13 +242,42 @@
         transform: none;
       }
 
-      /* Text (3) */
+      /* 작가 소개 영역 */
 
-      #text-3 {
+      .author-box-list {
+        position: relative;
+
         top: auto;
         left: auto;
         right: auto;
         transform: none;
+
+        width: 82%;
+        max-width: none;
+        height: auto;
+
+        margin: 20px auto;
+
+        overflow: visible;
+      }
+
+      /* 모바일 작가 소개 박스 */
+
+      .author-box {
+        flex: none;
+        width: 100%;
+
+        height: 60vh;
+        min-height: 60vh;
+
+        padding: 32px 24px;
+        margin: 0;
+
+        font-size: 14px;
+        line-height: 1.8;
+
+        overflow-y: auto;
+        overflow-x: hidden;
       }
 
     }
@@ -216,7 +290,6 @@
   <!-- 둥지 배경 -->
 
   <canvas id="nest-background"></canvas>
-
 
   <!-- 텍스트 영역 -->
 
@@ -256,22 +329,47 @@
 
     </div>
 
-
     <!-- Text (2) -->
 
     <div class="text-box" id="text-2">
       Text (2)- 아웃트로 원고가 업데이트될 예정입니다.
     </div>
 
+    <!-- 작가 소개 박스 7개 -->
 
-    <!-- Text (3) -->
+    <div class="author-box-list">
 
-    <div class="text-box" id="text-3">
-      Text (3)- 아웃트로 원고가 업데이트될 예정입니다.
+      <div class="author-box">
+        Text (3-1)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-2)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-3)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-4)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-5)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-6)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
+      <div class="author-box">
+        Text (3-7)- 아웃트로 원고가 업데이트될 예정입니다.
+      </div>
+
     </div>
 
   </main>
-
 
 <script>
   const canvas = document.getElementById("nest-background");
