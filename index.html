@@ -43,35 +43,126 @@
       pointer-events: none;
     }
 
-    /* 아웃트로 텍스트 영역 */
+    /* 전체 텍스트 영역 */
 
     .content {
       position: relative;
       z-index: 1;
       width: 100%;
+    }
+
+    /* 개별 텍스트 섹션 */
+
+    .text-section {
+      position: relative;
+      width: 100%;
       min-height: 100vh;
     }
 
-    /* 화면 중앙 임시 텍스트 */
+    /* 오렌지색 텍스트 박스 */
 
-    .intro-placeholder {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+    .text-box {
+      position: relative;
+      width: 18vw;
+      max-width: 320px;
+      min-width: 260px;
+      min-height: 70vh;
+
+      padding: 48px 28px;
+
+      background-color: #F08460;
+      color: #FFFFFF;
 
       font-family: "Nanum Myeongjo", serif;
-      font-size: 12px;
+      font-size: 16px;
       font-weight: 400;
-      line-height: 1.6;
+      line-height: 1.7;
 
-      color: #FFFFFF;
-      background-color: #F08460;
+      overflow-wrap: break-word;
+    }
 
-      padding: 3px;
-      white-space: nowrap;
+    /* Text (1) : 왼쪽 상단 */
 
-      z-index: 2;
+    #text-1 {
+      position: absolute;
+      top: 7vh;
+      left: 18%;
+    }
+
+    /* Text (2) : 중앙 하단 */
+
+    #text-2 {
+      position: absolute;
+      top: 29vh;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Text (3) : 오른쪽 상단 */
+
+    #text-3 {
+      position: absolute;
+      top: 2vh;
+      right: 18%;
+    }
+
+
+    /* =================================
+       모바일 레이아웃
+    ================================= */
+
+    @media (max-width: 767px) {
+
+      .content {
+        padding: 40px 0;
+      }
+
+      .text-section {
+        min-height: auto;
+        padding: 20px 0;
+      }
+
+      .text-box {
+        position: relative;
+
+        width: 82%;
+        max-width: none;
+        min-width: 0;
+
+        min-height: 60vh;
+
+        padding: 32px 24px;
+
+        font-size: 14px;
+
+        transform: none;
+      }
+
+      /* Text (1) */
+
+      #text-1 {
+        top: auto;
+        left: 9%;
+        right: auto;
+      }
+
+      /* Text (2) */
+
+      #text-2 {
+        top: auto;
+        left: 9%;
+        right: auto;
+        transform: none;
+      }
+
+      /* Text (3) */
+
+      #text-3 {
+        top: auto;
+        left: 9%;
+        right: auto;
+      }
+
     }
 
   </style>
@@ -83,13 +174,42 @@
 
   <canvas id="nest-background"></canvas>
 
-  <!-- 아웃트로 텍스트 영역 -->
+
+  <!-- 텍스트 영역 -->
 
   <main class="content">
 
-    <div class="intro-placeholder">
-      아웃트로 원고가 업로드될 예정입니다
-    </div>
+    <!-- Text (1) -->
+
+    <section class="text-section">
+
+      <div class="text-box" id="text-1">
+        Text (1)의 원고가 들어갈 자리입니다.
+      </div>
+
+    </section>
+
+
+    <!-- Text (2) -->
+
+    <section class="text-section">
+
+      <div class="text-box" id="text-2">
+        Text (2)의 원고가 들어갈 자리입니다.
+      </div>
+
+    </section>
+
+
+    <!-- Text (3) -->
+
+    <section class="text-section">
+
+      <div class="text-box" id="text-3">
+        Text (3)의 원고가 들어갈 자리입니다.
+      </div>
+
+    </section>
 
   </main>
 
@@ -109,7 +229,7 @@
 
   /*
     둥지의 무작위 형태를 최초 한 번만 생성
-    화면 크기가 바뀌어도 이 좌표는 유지
+    화면 크기가 바뀌어도 좌표 유지
   */
 
   function createNestGeometry() {
@@ -120,14 +240,10 @@
     const centerX = width / 2;
     const centerY = height / 2;
 
-    /* 둥지 크기 */
-
     const sizeVariation = random(0.65, 1.0);
 
     const radiusX = Math.min(width * 0.42, height * 0.48) * sizeVariation;
     const radiusY = Math.min(height * 0.38, width * 0.42) * sizeVariation;
-
-    /* 직선 개수 */
 
     const lineCount = Math.floor(random(18, 34));
 
@@ -143,8 +259,6 @@
 
       if (i < lineCount * 0.72) {
 
-        /* 바깥쪽을 둘러싸는 직선 */
-
         angle = random(0, Math.PI * 2);
 
         const radius = random(0.48, 0.95);
@@ -159,13 +273,9 @@
 
         lineAngle += random(-0.55, 0.55);
 
-        /* 기존보다 3~5배 길게 */
-
         lineLength = random(0.22, 0.62) * radiusX * random(3, 5);
 
       } else {
-
-        /* 중앙을 통과하는 직선 */
 
         angle = random(0, Math.PI * 2);
 
@@ -175,8 +285,6 @@
         positionY = centerY + Math.sin(angle) * radiusY * radius;
 
         lineAngle = random(0, Math.PI * 2);
-
-        /* 중앙 직선도 기존보다 3~5배 길게 */
 
         lineLength = random(0.25, 0.75) * radiusX * random(3, 5);
 
@@ -189,11 +297,6 @@
 
       const x2 = positionX + Math.cos(lineAngle) * halfLength;
       const y2 = positionY + Math.sin(lineAngle) * halfLength;
-
-      /*
-        화면 중심을 기준으로 좌표 저장
-        창 크기가 바뀌어도 둥지의 형태와 크기는 유지
-      */
 
       lines.push({
         x1: x1 - centerX,
@@ -208,11 +311,11 @@
 
   }
 
-  /* 최초 한 번만 무작위 둥지 생성 */
+  /* 최초 한 번만 둥지 생성 */
 
   const nestLines = createNestGeometry();
 
-  /* 저장된 좌표를 캔버스에 그리는 함수 */
+  /* 둥지 그리기 */
 
   function drawNest() {
 
@@ -234,8 +337,6 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    /* 기존에 생성한 모든 직선을 다시 그리기 */
-
     nestLines.forEach((line) => {
 
       const x1 = centerX + line.x1;
@@ -248,8 +349,6 @@
       const dy = y2 - y1;
 
       const length = Math.sqrt(dx * dx + dy * dy);
-
-      /* 직선 위에 불규칙한 간격으로 점 배치 */
 
       let distance = random(0, 8);
 
@@ -273,8 +372,6 @@
         ctx.fillStyle = DOT_COLOR;
         ctx.fill();
 
-        /* 다음 점까지의 간격을 매번 새롭게 결정 */
-
         distance += random(8, 24);
 
       }
@@ -287,10 +384,7 @@
 
   drawNest();
 
-  /*
-    화면 크기가 바뀌면 기존 둥지를 다시 그리기만 함.
-    새로운 직선 좌표는 생성하지 않음.
-  */
+  /* 화면 크기 변경 시 기존 둥지 다시 그리기 */
 
   window.addEventListener("resize", drawNest);
 
