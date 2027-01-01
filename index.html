@@ -192,6 +192,8 @@
     /* 작가 소개 박스 */
 
     .author-box {
+      position: relative;
+
       flex: 1 1 0;
       min-height: 0;
       width: 100%;
@@ -203,7 +205,7 @@
       color: #696A6B;
 
       font-family: "Nanum Myeongjo", serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 400;
       line-height: 1.7;
 
@@ -212,6 +214,8 @@
 
       scrollbar-width: thin;
       scrollbar-color: rgba(240,132,96,0.65) transparent;
+
+      cursor: pointer;
     }
 
     /* 작가 소개글 문단 */
@@ -223,6 +227,28 @@
 
     .author-box p:last-child {
       margin-bottom: 0;
+    }
+
+    /* 펼쳐진 작가 소개 박스 */
+
+    .author-box.is-expanded {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 96vh;
+
+      flex: none;
+      z-index: 10;
+
+      background-color: #FFFFFF;
+
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      cursor: pointer;
     }
 
     /* =================================
@@ -317,6 +343,8 @@
       /* 모바일 작가 소개 박스 */
 
       .author-box {
+        position: relative;
+
         flex: none;
         width: 100%;
 
@@ -326,11 +354,30 @@
         padding: 32px 24px;
         margin: 0;
 
-        font-size: 14px;
+        font-size: 13px;
         line-height: 1.8;
 
         overflow-y: visible;
         overflow-x: hidden;
+
+        cursor: default;
+      }
+
+      /* 모바일에서는 펼치기 기능 비활성화 */
+
+      .author-box.is-expanded {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        height: auto;
+
+        flex: none;
+        z-index: auto;
+
+        overflow: visible;
       }
 
     }
@@ -415,7 +462,7 @@
 
       <!-- Text (3-1) : 길인수 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           길인수는 살며 일지를 쓴다. 삶과 작업이 분리될 수 없다고 느끼는 그는 일상의 기록을 모아둔 자신의 둥지를 ‘점성술사의 전기’라고 명명하였다. 길인수는 올가을 발행한 자신의 단편소설 『자기소개』를 내게 건네며 “자신이 스스로에 대해 말하는 방식은 곧 나의 시선이 꽂힌 타인에 대해 말하는 방식과 같다”고 말했다. 그는 떠도는 사람들의 이야기도 몇 편 추천해 주었는데, 그중 몇몇 인용구는 출처와 함께 그의 둥지를 장식하고 있다. ‘웹은 수직일까, 수평일까?’라는 질문에서도 등장하는 바닥과 벽, 축에 대한 고민은 웹의 구조에 관한 질문인 동시에 자신이 현재 서 있는 자리에 대한 고민이다. 웹을 ‘둥지’에 비유하고 다시 ‘전개도’에 비유하는데, 비유란 멀리 떨어진 것들을 어떻게든 연결하고 싶은 마음에서 비롯되는 것이자 끊어지지 않는 사유의 실일지도 모른다.
@@ -429,7 +476,7 @@
 
       <!-- Text (3-2) : 김소이 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           김소이의 둥지에는 미생(未生)의 조각들이 흩뿌려져 있다. 출력한 종이 인쇄물을 손으로 옮겨 조각을 만드는 그의 작업에서 종이라는 물질은 디지털 공간에서 태어난 기하 형태에 구체적인 현실을 부여하는 신체로 작동한다. 그러나 그 신체성은 역설적으로 종이의 일시적이고 연약한 취약함의 구조에 기반하며, 종이 몸을 입은 형태들은 어느 하나 견고하게 들러붙은 데 없이 시간이 흐르면서 떨어지고 찢어지며 변형되는 과정을 고스란히 수용한다. 현실 속 연약함이 지닌 ‘무궁무진함’에 대한 강한 믿음이 담긴 그의 조각들은 어찌 보면 삶에 대한 물신이라고 할 수도 있다.
@@ -447,7 +494,7 @@
 
       <!-- Text (3-3) : 안주은 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           안주은은 회화가 될 가능성을 품은 채 부유하는 파편들을 포착해 수집한다. 그는 일상에서 마주한 사물과 풍경을 사진으로 기록하고, 그 안에서 발견한 흔적을 회화로 옮긴다. 안주은의 회화에는 얇은 구조물이 무언가를 위태롭게 지탱하거나, 여러 겹으로 묶여서 외부의 힘에 의해 팽팽하게 당겨지는 등 힘의 긴장감이 나타나는 장면이 반복해서 등장한다. 인간의 필요에 의해 만들어졌지만, 본래의 기능이나 맥락에서 벗어나 독자적으로 존재하는 듯한 사물과 풍경은 그 안에 축적된 시간과 잠재된 사건들을 상상하게 만든다.
@@ -465,7 +512,7 @@
 
       <!-- Text (3-4) : 윤여진 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           윤여진은 조형 작업을 위해 재료들을 직접 만지고, 표면을 뜯어보고, 왜곡하고 해체하면서 물질에 대한 이해를 심화시킨다. 실험 대상을 낱낱이 살피는 연구자처럼 재료와 접촉하고 교감하는 시간은 그의 작업에서 필수적이다. 재료를 물리적으로 해체하여 본래의 물질적 상태와 다른 무언가로 변형시키는 과정은 실재하는 세계와 작가가 지닌 이상적 세계 사이의 경계를 허물고, 조각을 통해 ‘지금 여기’가 아닌 다른 어딘가로 연결될 가능성을 열어 보인다. 이처럼 재료에 대한 탐구와 시간에 따른 작용이 축적되어 만들어진 조형은 실제 공간의 관람자와 가까이 마주하며 감각적 경험을 제공하는 한편, 둥지에서 조각가의 탐구는 현실의 조각과는 다른 방식으로 제시된다.
@@ -479,7 +526,7 @@
 
       <!-- Text (3-5) : 이한솔 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           말하고 싶지 않은 상태를 말하고자 한다면, 때로는 잘못된 읽기를 통해서만 말하기가 가능하다. 이한솔의 둥지에 실험적으로 배치된 텍스트들은 자신에 대해 이야기하기를 꺼리는 듯하면서도, 동시에 누구보다 많은 이야기를 꺼내 보인다. 이한솔은 필연적으로 사라지게 되는 것들과 서로 불화하는 언어 사이의 간극에 관심을 가져 왔다. <strong>수명이 다해가는 것을 구출하고 싶은 마음은, 반강제로라도 ‘다음’으로 이행해야 한다는 부담에서 비롯된 것일지도 모른다.</strong>
@@ -497,7 +544,7 @@
 
       <!-- Text (3-6) : 임지원 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           임지원은 둥지를 두 번째 세계라고 일컫는다. 우리가 사는 세상이 웹 속에 복제되어 있다면, 웹 세상 속의 나는 어디에 있는가? 자신의 위치에 관한 질문에서 시작한 그의 둥지는 웹 환경과 현실 환경을 비교하며 창작 과정에서 경험한 두 세계의 차이를 드러낸다. 현실에서 조각을 만들기 위해서는 체력을 소진하는 노동이 필요하고, 한 번 가한 행위를 되돌리는 것 또한 쉽지 않다. 반면 웹에서는 무언가를 만들고 없애는 데 따르는 부담이 적다. 임지원에 따르면 현실에서 작품 만들 때에는 저항감과 제약을 마주하는 과정에서 여러 가지 피로를 경험하지만, 웹에서는 오히려 시행착오를 거치며 작업을 구현하는 과정이 수월하다는 것이다. 웹 환경과 언어에 익숙하지 않은 다른 작가들이 물성의 제약과 저항감을 당연한 현실의 조건으로 받아들이고 그러한 저항이 부재하는 웹을 현실의 불완전한 모방으로 여기는 데 반해, 임지원은 저항감 자체를 대하는 방식에서 차이를 보인다.
@@ -511,7 +558,7 @@
 
       <!-- Text (3-7) : 조휘경 -->
 
-      <div class="author-box">
+      <div class="author-box" role="button" tabindex="0" aria-expanded="false">
 
         <p>
           조휘경은 회화에 대한 현재의 고민을 둥지에 기록한다. 특히 회화에서 특정한 형상을 ‘그려내는’ 대신 물감 아래에 이미 발라져 있던 색을 우연적으로 ‘드러내기’ 위해 그 위의 수성 표면을 벗겨내는 세 가지 표현법(긁어내기, 닦아내기, 녹이기)에 주목하며, 이 세 가지 행위를 주제로 일상 속에서 퍼포먼스를 시도한다.
@@ -532,6 +579,61 @@
   </main>
 
 <script>
+  /* =================================
+     작가 소개 박스 펼치기 / 접기
+  ================================= */
+
+  const authorBoxes = document.querySelectorAll(".author-box");
+
+  function toggleAuthorBox(box) {
+
+    /* 모바일에서는 펼치기 기능 사용하지 않음 */
+
+    if (window.innerWidth <= 767) {
+      return;
+    }
+
+    const isAlreadyExpanded = box.classList.contains("is-expanded");
+
+    /* 다른 박스가 펼쳐져 있다면 모두 접기 */
+
+    authorBoxes.forEach((item) => {
+      item.classList.remove("is-expanded");
+      item.setAttribute("aria-expanded", "false");
+    });
+
+    /* 클릭한 박스가 원래 접혀 있었을 때만 펼치기 */
+
+    if (!isAlreadyExpanded) {
+      box.classList.add("is-expanded");
+      box.setAttribute("aria-expanded", "true");
+    }
+
+  }
+
+  authorBoxes.forEach((box) => {
+
+    box.addEventListener("click", () => {
+      toggleAuthorBox(box);
+    });
+
+    /* 키보드 Enter / Space로도 작동 */
+
+    box.addEventListener("keydown", (event) => {
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleAuthorBox(box);
+      }
+
+    });
+
+  });
+
+  /* =================================
+     둥지 배경 캔버스
+  ================================= */
+
   const canvas = document.getElementById("nest-background");
   const ctx = canvas.getContext("2d");
 
